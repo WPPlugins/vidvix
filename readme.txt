@@ -3,9 +3,9 @@ Contributors: zzraz
 Donate link: https://www.paypal.com/donate/?hosted_button_id=4SMV5H3BFFJKQ
 Tags: video, paywall, paypal, rental, streaming
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.0.3
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,14 @@ Features include:
 * Downloadable rental access log in the WordPress admin.
 * Protected same-site playback URLs for unlocked rentals.
 * Upgrade link for learning about the PRO version on The App Mill website.
+
+== Tutorial ==
+
+https://www.youtube.com/watch?v=eU_RVB3OXMU
+
+Watch on YouTube:
+
+[https://www.youtube.com/watch?v=eU_RVB3OXMU](https://www.youtube.com/watch?v=eU_RVB3OXMU)
 
 == External services ==
 
@@ -134,10 +142,17 @@ When PayPal is enabled, payment information required to process transactions is 
 
 == Changelog ==
 
+= 1.1.0 =
+* Added a video tutorial to the plugin readme.
+* Confirmed compatibility with WordPress 7.0.3.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds the video tutorial and confirms compatibility with WordPress 7.0.3.
 
 = 1.0.0 =
 Initial release.

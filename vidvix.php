@@ -3,7 +3,7 @@
  * Plugin Name: VidVix
  * Plugin URI: https://theappmill.com/
  * Description: Sell time-limited access to local or remote video files with PayPal and protected same-site playback.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Lise Rasmussen
  * License: GPL-2.0-or-later
  * Text Domain: vidvix
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 define('VIDVIX_ACCESS_COOKIE', 'vidvix_access_token');
 define('VIDVIX_REST_NAMESPACE', 'vidvix/v1');
 define('VIDVIX_SETTINGS_OPTION', 'vidvix_settings');
-define('VIDVIX_VERSION', '1.0.0');
+define('VIDVIX_VERSION', '1.1.0');
 
 register_activation_hook(__FILE__, 'vidvix_activate_plugin');
 
