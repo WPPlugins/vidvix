@@ -1,4 +1,20 @@
 (function(){
+	const removeExternalAdminNotices = () => {
+		document.querySelectorAll('#wpbody-content .notice, #wpbody-content .updated, #wpbody-content .error').forEach((notice) => {
+			if (!notice.classList.contains('vidvix-own-notice')) notice.remove();
+		});
+	};
+
+	removeExternalAdminNotices();
+
+	const wpBodyContent = document.getElementById('wpbody-content');
+	if (wpBodyContent && window.MutationObserver) {
+		new MutationObserver(removeExternalAdminNotices).observe(wpBodyContent, {
+			childList: true,
+			subtree: true
+		});
+	}
+
 	const buildShortcode = (videoId) => videoId ? '[vidvix video_id="' + videoId + '"]' : '';
 	const buildVideoId = (value) => {
 		const cleanValue = value.trim();

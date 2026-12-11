@@ -15,8 +15,17 @@
 	display: none !important;
 }
 
-.vidvix-admin .notice.is-dismissible {
-	display: none;
+/* Third-party admin notices are intentionally suppressed on VidVix screens. */
+body.toplevel_page_vidvix #wpbody-content .notice:not(.vidvix-own-notice),
+body.toplevel_page_vidvix #wpbody-content .updated:not(.vidvix-own-notice),
+body.toplevel_page_vidvix #wpbody-content .error:not(.vidvix-own-notice),
+body.vidvix_page_vidvix-rentals #wpbody-content .notice:not(.vidvix-own-notice),
+body.vidvix_page_vidvix-rentals #wpbody-content .updated:not(.vidvix-own-notice),
+body.vidvix_page_vidvix-rentals #wpbody-content .error:not(.vidvix-own-notice),
+body.vidvix_page_vidvix-settings #wpbody-content .notice:not(.vidvix-own-notice),
+body.vidvix_page_vidvix-settings #wpbody-content .updated:not(.vidvix-own-notice),
+body.vidvix_page_vidvix-settings #wpbody-content .error:not(.vidvix-own-notice) {
+	display: none !important;
 }
 
 .vidvix-admin-header {
@@ -41,9 +50,6 @@
 	object-fit: contain;
 	flex: 0 0 64px;
 	filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
-}
-.wp-core-ui .notice.is-dismissible{
-	display: none;
 }
 .vidvix-rentals-month-select {
     	border-radius:12px!important;

@@ -3,7 +3,7 @@
  * Plugin Name: VidVix
  * Plugin URI: https://theappmill.com/
  * Description: Sell time-limited access to local or remote video files with PayPal and protected same-site playback.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Lise Rasmussen
  * License: GPL-2.0-or-later
  * Text Domain: vidvix
@@ -16,12 +16,13 @@ if (!defined('ABSPATH')) {
 define('VIDVIX_ACCESS_COOKIE', 'vidvix_access_token');
 define('VIDVIX_REST_NAMESPACE', 'vidvix/v1');
 define('VIDVIX_SETTINGS_OPTION', 'vidvix_settings');
-define('VIDVIX_VERSION', '1.1.0');
+define('VIDVIX_VERSION', '1.1.1');
 
 register_activation_hook(__FILE__, 'vidvix_activate_plugin');
 
 add_action('admin_init', 'vidvix_register_settings');
 add_action('admin_menu', 'vidvix_register_admin_menu');
+add_action('current_screen', 'vidvix_suppress_external_admin_notices', PHP_INT_MAX);
 add_action('admin_enqueue_scripts', 'vidvix_enqueue_admin_assets');
 add_action('admin_post_vidvix_save_settings', 'vidvix_handle_settings_save');
 add_action('admin_post_vidvix_export_rentals_csv', 'vidvix_export_rentals_csv');
@@ -29,6 +30,27 @@ add_action('init', 'vidvix_create_access_table');
 add_action('wp_enqueue_scripts', 'vidvix_enqueue_assets');
 add_action('rest_api_init', 'vidvix_register_rest_routes');
 add_shortcode('vidvix', 'vidvix_render_shortcode');
+
+function vidvix_suppress_external_admin_notices($screen) {
+	if (!is_object($screen)) {
+		return;
+	}
+
+	$screen_id = isset($screen->id) ? (string) $screen->id : '';
+	$vidvix_screens = array(
+		'toplevel_page_vidvix',
+		'vidvix_page_vidvix-rentals',
+		'vidvix_page_vidvix-settings',
+	);
+
+	if (!in_array($screen_id, $vidvix_screens, true)) {
+		return;
+	}
+
+	foreach (array('admin_notices', 'all_admin_notices', 'network_admin_notices', 'user_admin_notices') as $notice_hook) {
+		remove_all_actions($notice_hook);
+	}
+}
 
 function vidvix_activate_plugin() {
 	vidvix_create_access_table();
@@ -334,7 +356,7 @@ function vidvix_render_admin_page() {
 
 		<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress settings redirect flag. ?>
 		<?php if (isset($_GET['settings-updated']) && 'true' === sanitize_text_field(wp_unslash($_GET['settings-updated']))) : ?>
-			<div class="notice notice-success is-dismissible">
+			<div class="notice notice-success is-dismissible vidvix-own-notice">
 				<p><?php esc_html_e('VidVix shortcodes saved.', 'vidvix'); ?></p>
 			</div>
 		<?php endif; ?>
@@ -498,7 +520,7 @@ function vidvix_render_settings_page() {
 
 		<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress settings redirect flag. ?>
 		<?php if (isset($_GET['settings-updated']) && 'true' === sanitize_text_field(wp_unslash($_GET['settings-updated']))) : ?>
-			<div class="notice notice-success is-dismissible">
+			<div class="notice notice-success is-dismissible vidvix-own-notice">
 				<p><?php esc_html_e('VidVix settings saved.', 'vidvix'); ?></p>
 			</div>
 		<?php endif; ?>
