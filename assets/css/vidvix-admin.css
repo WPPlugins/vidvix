@@ -1,5 +1,5 @@
 .vidvix-admin {
-	--vidvix-bg: linear-gradient(45deg, #2F1C53, #A46DFF, #F6D1FD);
+	--vidvix-bg: linear-gradient(110deg, #08051f 0%, #17104b 58%, #2d1761 100%);
 	--vidvix-card: #ffffff;
 	--vidvix-border: #d7deea;
 	--vidvix-muted: #5b6474;
@@ -45,10 +45,11 @@ body.vidvix_page_vidvix-settings #wpbody-content .error:not(.vidvix-own-notice) 
 }
 
 .vidvix-admin-logo {
-	width: 64px;
-	height: 64px;
+	width: min(250px, 42vw);
+	height: auto;
 	object-fit: contain;
-	flex: 0 0 64px;
+	flex: 0 1 250px;
+	border-radius: 8px;
 	filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
 }
 .vidvix-rentals-month-select {
@@ -734,11 +735,11 @@ input.small-text {
 
 	.vidvix-admin-header-top {
 		align-items: flex-start;
+		flex-wrap: wrap;
 	}
 
 	.vidvix-admin-logo {
-		width: 54px;
-		height: 54px;
-		flex-basis: 54px;
+		width: min(220px, 70vw);
+		flex-basis: 220px;
 	}
 }

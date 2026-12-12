@@ -3,7 +3,7 @@
  * Plugin Name: VidVix
  * Plugin URI: https://theappmill.com/
  * Description: Sell time-limited access to local or remote video files with PayPal and protected same-site playback.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: Lise Rasmussen
  * License: GPL-2.0-or-later
  * Text Domain: vidvix
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 define('VIDVIX_ACCESS_COOKIE', 'vidvix_access_token');
 define('VIDVIX_REST_NAMESPACE', 'vidvix/v1');
 define('VIDVIX_SETTINGS_OPTION', 'vidvix_settings');
-define('VIDVIX_VERSION', '1.1.1');
+define('VIDVIX_VERSION', '1.1.2');
 
 register_activation_hook(__FILE__, 'vidvix_activate_plugin');
 
@@ -282,7 +282,7 @@ function vidvix_tooltip_icon($label, $text) {
 }
 
 function vidvix_get_logo_url() {
-	return plugin_dir_url(__FILE__) . 'assets/img/VIDVIX_logo.png';
+	return plugin_dir_url(__FILE__) . 'assets/img/VIDVIX-wordmark.png';
 }
 
 function vidvix_get_asset_version($relative_path) {
@@ -295,7 +295,7 @@ function vidvix_render_admin_header($title, $description) {
 	?>
 	<div class="vidvix-admin-header">
 		<div class="vidvix-admin-header-top">
-			<img class="vidvix-admin-logo" src="<?php echo esc_url(vidvix_get_logo_url()); ?>" alt="<?php esc_attr_e('VidVix logo', 'vidvix'); ?>">
+			<img class="vidvix-admin-logo" src="<?php echo esc_url(vidvix_get_logo_url()); ?>" alt="<?php esc_attr_e('VidVix Video Paywall', 'vidvix'); ?>">
 			<h1><?php echo esc_html($title); ?></h1>
 		</div>
 		<p><?php echo esc_html($description); ?></p>
