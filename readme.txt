@@ -5,7 +5,7 @@ Tags: video paywall, pay per view, video rental, paypal video, protected video
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,11 @@ When PayPal is enabled, payment information required to process transactions is 
 
 == Changelog ==
 
+= 1.1.3 =
+* Added an upgrade banner linking to VidVix PRO plans.
+* Added a dismissible prompt to review VidVix in the WordPress plugin directory.
+* Updated the admin upgrade link styling and tested up to WordPress 7.2.
+
 = 1.1.2 =
 * Added the VidVix Video Paywall wordmark to the admin page headers.
 * Updated the admin header colors to match the logo.
@@ -161,6 +166,9 @@ When PayPal is enabled, payment information required to process transactions is 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Adds the VidVix PRO upgrade banner and plugin review prompt.
 
 = 1.1.2 =
 Adds consistent VidVix branding to the plugin admin pages.

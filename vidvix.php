@@ -3,7 +3,8 @@
  * Plugin Name: VidVix
  * Plugin URI: https://theappmill.com/
  * Description: Sell time-limited access to local or remote video files with PayPal and protected same-site playback.
- * Version: 1.1.2
+ * Version: 1.1.3
+ * Tested up to: 7.2
  * Author: Lise Rasmussen
  * License: GPL-2.0-or-later
  * Text Domain: vidvix
@@ -16,7 +17,7 @@ if (!defined('ABSPATH')) {
 define('VIDVIX_ACCESS_COOKIE', 'vidvix_access_token');
 define('VIDVIX_REST_NAMESPACE', 'vidvix/v1');
 define('VIDVIX_SETTINGS_OPTION', 'vidvix_settings');
-define('VIDVIX_VERSION', '1.1.2');
+define('VIDVIX_VERSION', '1.1.3');
 
 register_activation_hook(__FILE__, 'vidvix_activate_plugin');
 
@@ -26,10 +27,47 @@ add_action('current_screen', 'vidvix_suppress_external_admin_notices', PHP_INT_M
 add_action('admin_enqueue_scripts', 'vidvix_enqueue_admin_assets');
 add_action('admin_post_vidvix_save_settings', 'vidvix_handle_settings_save');
 add_action('admin_post_vidvix_export_rentals_csv', 'vidvix_export_rentals_csv');
+add_action('admin_post_vidvix_dismiss_review', 'vidvix_dismiss_review');
+add_action('in_admin_header', 'vidvix_render_upgrade_banner');
+add_action('in_admin_header', 'vidvix_render_review_box');
 add_action('init', 'vidvix_create_access_table');
 add_action('wp_enqueue_scripts', 'vidvix_enqueue_assets');
 add_action('rest_api_init', 'vidvix_register_rest_routes');
 add_shortcode('vidvix', 'vidvix_render_shortcode');
+
+function vidvix_render_upgrade_banner() {
+	$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+	if (!in_array($page, array('vidvix', 'vidvix-rentals', 'vidvix-settings'), true)) return;
+	?>
+	<div class="vidvix-upgrade-banner">
+		<strong><?php esc_html_e('Ready to go beyond the free plan?', 'vidvix'); ?></strong>
+		<a href="https://theappmill.com/vidvix/plans.html" target="_blank" rel="noopener noreferrer" style="color: #6840c6 !important; font-weight: 700 !important;"><?php esc_html_e('Upgrade to PRO', 'vidvix'); ?></a>
+		<?php esc_html_e('and unlock the full power of VidVix', 'vidvix'); ?>
+	</div>
+	<?php
+}
+
+function vidvix_render_review_box() {
+	$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+	if (!in_array($page, array('vidvix', 'vidvix-rentals', 'vidvix-settings'), true) || get_user_meta(get_current_user_id(), 'vidvix_review_dismissed', true)) return;
+	$dismiss_url = wp_nonce_url(admin_url('admin-post.php?action=vidvix_dismiss_review'), 'vidvix_dismiss_review');
+	?>
+	<aside class="vidvix-review-box" aria-label="<?php esc_attr_e('Plugin review', 'vidvix'); ?>">
+		<div class="vidvix-review-mark" aria-hidden="true">★</div>
+		<div class="vidvix-review-copy"><strong><?php esc_html_e('Enjoying VidVix?', 'vidvix'); ?></strong><span><?php esc_html_e('A quick review helps other creators find the plugin.', 'vidvix'); ?></span></div>
+		<a class="button button-primary" href="https://wordpress.org/support/plugin/vidvix/reviews/#new-post" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Write a review', 'vidvix'); ?></a>
+		<a class="vidvix-review-later" href="<?php echo esc_url($dismiss_url); ?>"><?php esc_html_e('Dismiss', 'vidvix'); ?></a>
+	</aside>
+	<?php
+}
+
+function vidvix_dismiss_review() {
+	if (!current_user_can('manage_options')) wp_die(esc_html__('You are not allowed to do this.', 'vidvix'));
+	check_admin_referer('vidvix_dismiss_review');
+	update_user_meta(get_current_user_id(), 'vidvix_review_dismissed', 1);
+	wp_safe_redirect(admin_url('admin.php?page=vidvix'));
+	exit;
+}
 
 function vidvix_suppress_external_admin_notices($screen) {
 	if (!is_object($screen)) {

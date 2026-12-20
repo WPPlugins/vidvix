@@ -11,6 +11,62 @@
 	width: 90%;
 }
 
+.vidvix-review-box {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	max-width: 90%;
+	margin: 16px 0 0 2px;
+	padding: 14px 18px;
+	background: #fff;
+	border: 1px solid #d7deea;
+	border-left: 4px solid #a46dff;
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, .07);
+}
+.vidvix-upgrade-banner {
+	box-sizing: border-box;
+	margin: 0 0 20px -20px;
+	padding: 12px 20px;
+	background: #eee9ff;
+	border-bottom: 1px solid #ded5fa;
+	color: #2d2443;
+	text-align: center;
+	font-size: 14px;
+	line-height: 1.6;
+}
+body.wp-admin #wpbody-content .vidvix-upgrade-banner a {
+	margin-left: 6px;
+	color: #6840c6 !important;
+	font-weight: 700 !important;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+body.wp-admin #wpbody-content .vidvix-upgrade-banner a:hover,
+body.wp-admin #wpbody-content .vidvix-upgrade-banner a:focus { color: #48268f !important; }
+#adminmenu #toplevel_page_vidvix ul.wp-submenu li:last-child > a {
+	color: #a46dff !important;
+	font-weight: 700 !important;
+}
+#adminmenu #toplevel_page_vidvix ul.wp-submenu li:last-child > a::after {
+	content: " ↗";
+	display: inline-block;
+	margin-left: 4px;
+	font-size: 0.9em;
+	font-weight: 700;
+}
+#adminmenu #toplevel_page_vidvix ul.wp-submenu li:last-child > a:hover,
+#adminmenu #toplevel_page_vidvix ul.wp-submenu li:last-child > a:focus {
+	color: #c8a9ff !important;
+}
+@media screen and (max-width: 782px) { .vidvix-upgrade-banner { margin-left: -10px; } }
+.vidvix-review-mark { color: #a46dff; font-size: 24px; }
+.vidvix-review-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.vidvix-review-copy span { color: #5b6474; }
+.vidvix-review-later { color: #5b6474; text-decoration: none; }
+@media (max-width: 782px) { .vidvix-review-box { flex-wrap: wrap; max-width: 100%; } }
+
 .vidvix-admin [hidden] {
 	display: none !important;
 }
